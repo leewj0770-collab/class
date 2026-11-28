@@ -237,3 +237,18 @@
 
 
 /* 동영상 재생 팝업 */
+
+
+/* 썸네일 클릭 후 카드 안에서 재생되는 유튜브 플레이어 */
+.news-video-image.is-playing {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: #000;
+}
+.news-video-image.is-playing iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    border: 0;
+}
