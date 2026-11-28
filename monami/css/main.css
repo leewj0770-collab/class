@@ -408,3 +408,22 @@ body {
         transition: none;
     }
 }
+
+
+/* 모나미 사이트 공통 라운드 스타일: 이미지와 버튼 모서리를 부드럽게 통일 */
+#wrap img {
+    border-radius: 16px;
+}
+
+#wrap button:not(.brand-store-close),
+#wrap a[class*="button"],
+#wrap a[class*="more"],
+#wrap a[class*="inquiry"] {
+    border-radius: 12px;
+}
+
+#wrap input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+#wrap textarea,
+#wrap select {
+    border-radius: 10px;
+}
