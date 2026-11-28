@@ -1,0 +1,15 @@
+/* 모나미 공통 라운드 UI - 페이지별 스타일보다 마지막에 로드 */
+#wrap img:not(.logo img):not(.footer-logo img){border-radius:16px!important}
+#wrap button,
+#wrap a.business-overview-link,
+#wrap a.business-section-button,
+#wrap a.story-more,
+#wrap a.news-more,
+#wrap a.brand-store-inquiry,
+#wrap a.product-page-arrow,
+#wrap a.product-page-number,
+#wrap a[class*="button"],
+#wrap a[class*="inquiry"]{border-radius:12px!important}
+#wrap input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+#wrap textarea,#wrap select{border-radius:10px!important}
+#wrap .business-overview-card{border-radius:20px!important;overflow:hidden}
