@@ -1,0 +1,20 @@
+/* 기업·단체 구매 메인 안내 페이지 */
+.business-overview{padding-bottom:100px;color:var(--text-primary)}
+.business-overview .business-breadcrumb{display:flex;gap:10px;width:min(100%,1440px);box-sizing:border-box;margin:0 auto;padding:22px 40px;color:var(--text-secondary);font-size:13px}
+.business-overview .business-breadcrumb a{color:inherit;text-decoration:none}
+.business-overview-hero{width:min(calc(100% - 48px),1280px);margin:76px auto 64px;text-align:center}
+.business-overview-eyebrow{margin:0 0 20px;color:var(--action-primary);font-size:12px;font-weight:700;letter-spacing:.18em}
+.business-overview-hero h2{margin:0;font-size:clamp(38px,5vw,64px);font-weight:600;line-height:1.22;letter-spacing:-.06em}
+.business-overview-hero>p:last-child{margin:22px 0 0;color:var(--text-secondary);font-size:16px;line-height:1.85}
+.business-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:min(calc(100% - 48px),1280px);margin:0 auto}
+.business-overview-card{overflow:hidden;background:var(--surface-default);border:1px solid var(--border-default);border-radius:20px}
+.business-overview-image{display:block;overflow:hidden;aspect-ratio:1.55/1;background:var(--background-default)}
+.business-overview-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.business-overview-image:hover img{transform:scale(1.035)}
+.business-overview-copy{padding:30px 34px 34px}
+.business-overview-copy>p:first-child{margin:0 0 14px;color:var(--action-primary);font-size:11px;font-weight:700;letter-spacing:.12em}
+.business-overview-copy h3{margin:0;font-size:clamp(24px,2.5vw,32px);letter-spacing:-.05em}
+.business-overview-copy>p:nth-of-type(2){min-height:3.6em;margin:14px 0 26px;color:var(--text-secondary);font-size:15px;line-height:1.8;word-break:keep-all}
+.business-overview-link{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:var(--color-black);color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:background .2s ease}
+.business-overview-link:hover{background:var(--action-primary)}
+@media(max-width:760px){.business-overview{padding-bottom:72px}.business-overview .business-breadcrumb{padding:18px 24px}.business-overview-hero{margin:48px auto 38px}.business-overview-hero>p:last-child{font-size:14px}.business-overview-grid{grid-template-columns:1fr;gap:20px}.business-overview-copy{padding:24px}.business-overview-copy>p:nth-of-type(2){min-height:0}}
