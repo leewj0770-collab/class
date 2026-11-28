@@ -111,14 +111,37 @@ document.addEventListener("DOMContentLoaded", () => {
         renderPage();
     });
 
-    // 동영상 썸네일을 누르면 페이지 이동 없이 해당 카드 안에서 유튜브를 재생합니다.
+    // 동영상 썸네일을 누르면 화면 중앙 모달에서 유튜브를 재생합니다.
+    const videoModal = document.createElement("div");
+    videoModal.className = "news-video-modal";
+    videoModal.setAttribute("aria-hidden", "true");
+    videoModal.innerHTML = `
+        <div class="news-video-modal__backdrop" data-modal-close></div>
+        <div class="news-video-modal__dialog" role="dialog" aria-modal="true" aria-label="동영상 플레이어">
+            <button class="news-video-modal__close" type="button" aria-label="영상 닫기" data-modal-close>×</button>
+            <div class="news-video-modal__player"></div>
+        </div>
+    `;
+    document.body.appendChild(videoModal);
+
+    const modalPlayer = videoModal.querySelector(".news-video-modal__player");
+    let lastVideoTrigger = null;
+
+    const closeVideoModal = () => {
+        if (!videoModal.classList.contains("is-open")) return;
+        videoModal.classList.remove("is-open");
+        videoModal.setAttribute("aria-hidden", "true");
+        modalPlayer.replaceChildren();
+        document.body.classList.remove("video-modal-open");
+        if (lastVideoTrigger) lastVideoTrigger.focus();
+    };
+
     document.querySelectorAll(".news-gallery-link[data-youtube-id]").forEach((link) => {
         link.addEventListener("click", (event) => {
             event.preventDefault();
 
             const videoId = link.dataset.youtubeId;
-            const media = link.querySelector(".news-video-image");
-            if (!videoId || !media || media.querySelector("iframe")) return;
+            if (!videoId) return;
 
             const title = link.querySelector(".news-gallery-copy h3")?.textContent.trim() || "모나미 동영상";
             const player = document.createElement("iframe");
@@ -127,10 +150,22 @@ document.addEventListener("DOMContentLoaded", () => {
             player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
             player.referrerPolicy = "strict-origin-when-cross-origin";
             player.allowFullscreen = true;
-            player.loading = "lazy";
-            media.replaceChildren(player);
-            media.classList.add("is-playing");
+
+            modalPlayer.replaceChildren(player);
+            lastVideoTrigger = link;
+            videoModal.classList.add("is-open");
+            videoModal.setAttribute("aria-hidden", "false");
+            document.body.classList.add("video-modal-open");
+            videoModal.querySelector(".news-video-modal__close").focus();
         });
+    });
+
+    videoModal.querySelectorAll("[data-modal-close]").forEach((control) => {
+        control.addEventListener("click", closeVideoModal);
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeVideoModal();
     });
 
     // 상세 페이지가 아직 없는 나머지 준비용 링크는 임시 이동을 막습니다.
