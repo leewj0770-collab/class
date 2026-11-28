@@ -238,17 +238,95 @@
 
 /* 동영상 재생 팝업 */
 
-
-/* 썸네일 클릭 후 카드 안에서 재생되는 유튜브 플레이어 */
-.news-video-image.is-playing {
-    display: block;
-    aspect-ratio: 16 / 10;
+ 
+/* 화면 중앙 동영상 모달과 배경 블러 */
+body.video-modal-open { overflow: hidden; }
+.news-video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+.news-video-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.news-video-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 15, 15, .62);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+}
+.news-video-modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1000px);
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 18px;
+    background: #111;
+    box-shadow: 0 24px 80px rgba(0,0,0,.38);
+    transform: translateY(16px) scale(.98);
+    transition: transform .25s ease;
+}
+.news-video-modal.is-open .news-video-modal__dialog {
+    transform: translateY(0) scale(1);
+}
+.news-video-modal__player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
     background: #000;
 }
-.news-video-image.is-playing iframe {
+.news-video-modal__player iframe {
     display: block;
     width: 100%;
     height: 100%;
-    min-height: 100%;
     border: 0;
+}
+.news-video-modal__close {
+    position: absolute;
+    top: -48px;
+    right: 0;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    background: rgba(20,20,20,.72);
+    color: #fff;
+    font: inherit;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color .2s ease, transform .2s ease;
+}
+.news-video-modal__close:hover {
+    background: var(--action-primary);
+    transform: rotate(90deg);
+}
+.news-video-modal__close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+@media (max-width: 680px) {
+    .news-video-modal { padding: 18px; }
+    .news-video-modal__dialog { padding: 9px; border-radius: 12px; }
+    .news-video-modal__close { top: -46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .news-video-modal,
+    .news-video-modal__dialog,
+    .news-video-modal__close { transition: none; }
 }
