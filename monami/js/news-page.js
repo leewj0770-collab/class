@@ -111,6 +111,28 @@ document.addEventListener("DOMContentLoaded", () => {
         renderPage();
     });
 
+    // 동영상 썸네일을 누르면 페이지 이동 없이 해당 카드 안에서 유튜브를 재생합니다.
+    document.querySelectorAll(".news-gallery-link[data-youtube-id]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            const videoId = link.dataset.youtubeId;
+            const media = link.querySelector(".news-video-image");
+            if (!videoId || !media || media.querySelector("iframe")) return;
+
+            const title = link.querySelector(".news-gallery-copy h3")?.textContent.trim() || "모나미 동영상";
+            const player = document.createElement("iframe");
+            player.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
+            player.title = title;
+            player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            player.referrerPolicy = "strict-origin-when-cross-origin";
+            player.allowFullscreen = true;
+            player.loading = "lazy";
+            media.replaceChildren(player);
+            media.classList.add("is-playing");
+        });
+    });
+
     // 상세 페이지가 아직 없는 나머지 준비용 링크는 임시 이동을 막습니다.
     document.querySelectorAll(".news-gallery-link[href='#']:not([data-video-src])").forEach((link) => {
         link.addEventListener("click", (event) => event.preventDefault());
