@@ -1134,3 +1134,89 @@
     border-color: #000000 !important;
     background: #F0F0F0 !important;
 }
+
+
+/* CTA 오렌지 컬러 테마: 고정형 CTA와 메인 문의 버튼에 따뜻한 오렌지 적용 */
+.brand-store-floating {
+    background:
+        radial-gradient(circle at 28% 20%, rgba(255,255,255,.24), transparent 40%),
+        linear-gradient(145deg, #FFAD55 0%, #F1842B 55%, #DD681B 100%) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255,255,255,.45) !important;
+    box-shadow: 0 12px 30px rgba(210, 103, 28, .28) !important;
+}
+.brand-store-floating::before {
+    border-color: rgba(255,255,255,.38) !important;
+}
+.brand-store-floating .brand-store-circle,
+.brand-store-floating .brand-store-main strong,
+.brand-store-floating .brand-store-inquiry,
+.brand-store-floating .brand-store-inquiry-copy strong {
+    color: #FFFFFF !important;
+}
+.brand-store-floating .brand-store-go,
+.brand-store-floating .brand-store-inquiry-copy small {
+    color: rgba(255,255,255,.9) !important;
+}
+.brand-store-floating .brand-store-divider {
+    background: rgba(255,255,255,.42) !important;
+}
+.brand-store-floating .brand-store-go .brand-store-arrow,
+.brand-store-floating .brand-store-inquiry .brand-store-arrow,
+.brand-store-floating .brand-store-inquiry-copy .brand-store-arrow {
+    border-color: rgba(255,255,255,.9) !important;
+    background: rgba(255,255,255,.08) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+.brand-store-floating .brand-store-go:hover .brand-store-arrow,
+.brand-store-floating .brand-store-inquiry:hover .brand-store-arrow,
+.brand-store-floating .brand-store-go:focus-visible .brand-store-arrow,
+.brand-store-floating .brand-store-inquiry:focus-visible .brand-store-arrow {
+    background: rgba(255,255,255,.22) !important;
+}
+.brand-store-floating button.brand-store-close {
+    border-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+}
+.brand-store-floating button.brand-store-close::before,
+.brand-store-floating button.brand-store-close::after {
+    background: #D9651C !important;
+}
+.brand-store-floating button.brand-store-close:hover,
+.brand-store-floating button.brand-store-close:focus-visible {
+    background: #FFF2E7 !important;
+    border-color: #FFFFFF !important;
+}
+.brand-store-floating .brand-store-inquiry:focus-visible {
+    outline-color: #FFFFFF !important;
+}
+.brand-store-floating:hover {
+    box-shadow: 0 16px 36px rgba(210, 103, 28, .36) !important;
+}
+
+/* 페이지 하단 문의 CTA도 동일한 오렌지 계열로 통일 */
+#inquiry-section .inquiry-more {
+    border-color: #F1842B !important;
+    background: #F1842B !important;
+    color: #FFFFFF !important;
+}
+#inquiry-section .inquiry-more .story-more-icon {
+    background: #FFFFFF !important;
+    color: #E87524 !important;
+}
+#inquiry-section .inquiry-more:hover,
+#inquiry-section .inquiry-more:focus-visible {
+    border-color: #D9651C !important;
+    background: #D9651C !important;
+    color: #FFFFFF !important;
+}
+#inquiry-section .inquiry-more:hover .story-more-icon,
+#inquiry-section .inquiry-more:focus-visible .story-more-icon {
+    background: #FFFFFF !important;
+    color: #D9651C !important;
+}
+#inquiry-section .inquiry-more:focus-visible {
+    outline: 2px solid #FFFFFF !important;
+    outline-offset: 5px;
+}
