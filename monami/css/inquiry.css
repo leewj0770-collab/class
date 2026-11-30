@@ -1220,3 +1220,26 @@
     outline: 2px solid #FFFFFF !important;
     outline-offset: 5px;
 }
+
+
+/* 하단 문의하기 버튼은 오렌지 CTA와 구분해 흰색으로 유지 */
+#inquiry-section .inquiry-more {
+    border-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+}
+#inquiry-section .inquiry-more .story-more-icon {
+    background: #111111 !important;
+    color: #FFFFFF !important;
+}
+#inquiry-section .inquiry-more:hover,
+#inquiry-section .inquiry-more:focus-visible {
+    border-color: #F0F0F0 !important;
+    background: #F0F0F0 !important;
+    color: #111111 !important;
+}
+#inquiry-section .inquiry-more:hover .story-more-icon,
+#inquiry-section .inquiry-more:focus-visible .story-more-icon {
+    background: #111111 !important;
+    color: #FFFFFF !important;
+}
