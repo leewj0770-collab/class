@@ -1,4 +1,7 @@
 /* 모나미 공통 라운드 UI - 페이지별 스타일보다 마지막에 로드 */
+/* 로고 이미지는 원본 형태를 유지하고 모서리를 둥글게 처리하지 않습니다. */
+#wrap .logo img,
+#wrap .footer-logo img{border-radius:0!important}
 #wrap img:not(.logo img):not(.footer-logo img){border-radius:16px!important}
 #wrap button,
 #wrap a.business-overview-link,
