@@ -427,3 +427,25 @@ body {
 #wrap select {
     border-radius: 10px;
 }
+
+
+/* HERO 배너: 화면 가로 전체를 빈틈없이 채우고 이미지 모서리는 각지게 유지 */
+.hero-sec {
+    width: 100%;
+    overflow: hidden;
+}
+.hero-sec .hero-visual {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+    border-radius: 0 !important;
+}
+.hero-sec .hero-visual img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0 !important;
+}
