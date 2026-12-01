@@ -429,13 +429,12 @@ body {
 }
 
 
-/* HERO는 main의 전체 너비를 그대로 사용합니다.
-   뷰포트 기준 강제 이동(left:50%, -50vw)은 전체 너비 레이아웃에서
-   오히려 섹션을 왼쪽으로 밀어 오른쪽에 빈 공간을 만들 수 있어 제거합니다. */
+/* HERO 배너를 부모 영역의 제한에서 분리해 화면 양끝까지 확장 */
 .hero-sec {
-    position: static;
-    left: auto;
-    width: 100%;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
     max-width: none;
     margin: 0;
     overflow: hidden;
