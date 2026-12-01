@@ -16,3 +16,11 @@
 #wrap input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 #wrap textarea,#wrap select{border-radius:10px!important}
 #wrap .business-overview-card{border-radius:20px!important;overflow:hidden}
+
+
+/* HERO 이미지는 공통 라운드 스타일에서 제외하고 모든 모서리를 각지게 유지 */
+#wrap .hero-sec,
+#wrap .hero-sec .hero-visual,
+#wrap .hero-sec .hero-visual img {
+    border-radius: 0 !important;
+}
