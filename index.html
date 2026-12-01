@@ -3,16 +3,570 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S2 클래스</title>
+    <title>이우진 | 포트폴리오</title>
+    <style>
+        @font-face {
+            font-family: "Pretendard";
+            src: url("font/PretendardVariable.woff2") format("woff2");
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: #111;
+            background: #fff;
+            font-family: "Pretendard", sans-serif;
+            word-break: keep-all;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .section {
+            position: relative;
+            width: 100%;
+            background: #fff;
+        }
+
+        .intro {
+            min-height: 810px;
+            display: flex;
+            align-items: flex-start;
+            padding: 360px 9.8% 80px;
+        }
+
+        .intro h1 {
+            margin: 0 0 14px;
+            font-size: 64px;
+            line-height: 1.1;
+            font-weight: 750;
+            letter-spacing: -0.055em;
+        }
+
+        .intro p {
+            margin: 0;
+            font-size: 20px;
+            line-height: 1.5;
+            font-weight: 650;
+            letter-spacing: -0.035em;
+        }
+
+        .about {
+            min-height: 806px;
+            display: flex;
+            align-items: center;
+            padding: 90px 4.3%;
+        }
+
+        .about-inner {
+            width: 100%;
+            max-width: 1316px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 637px) 353px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .about-copy {
+            max-width: 637px;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .about-highlights h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+            line-height: 1.35;
+            font-weight: 700;
+            letter-spacing: -0.035em;
+        }
+
+        .about-highlights p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #333;
+            letter-spacing: -0.025em;
+        }
+
+        .improve {
+            margin: 20px 0 18px;
+            font-size: 13px;
+            line-height: 1.7;
+            letter-spacing: -0.025em;
+        }
+
+        .certificate h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .certificate p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .about-description {
+            margin: 38px 0 0;
+            font-size: 14px;
+            line-height: 1.7;
+            letter-spacing: -0.025em;
+        }
+
+        .profile {
+            width: 353px;
+        }
+
+        .profile img {
+            display: block;
+            width: 100%;
+            height: 465px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .profile-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .profile-info h3 {
+            margin: 0 0 5px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .profile-info p {
+            margin: 0;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .project {
+            position: relative;
+            min-height: 810px;
+        }
+
+        .project-media {
+            position: absolute;
+            display: block;
+            object-fit: cover;
+        }
+
+        .monami-media-one {
+            left: 6.95%;
+            top: -33px;
+            width: 41.67%;
+            height: 554px;
+        }
+
+        .monami-media-two {
+            right: 6.95%;
+            top: 257px;
+            width: 41.67%;
+            height: 553px;
+        }
+
+        .project-copy {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .monami-copy {
+            top: 151px;
+            right: 2.3%;
+            width: 46.3%;
+        }
+
+        .project-copy h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+            line-height: 1.35;
+            font-weight: 750;
+            letter-spacing: -0.04em;
+        }
+
+        .project-copy p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.55;
+            font-weight: 500;
+            letter-spacing: -0.035em;
+        }
+
+        .site-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 20px;
+            margin-top: 16px;
+            border: 1.5px solid #111;
+            background: #fff;
+            color: #111;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1;
+            font-weight: 750;
+            letter-spacing: -0.025em;
+            transition: transform .2s ease, border-width .2s ease;
+        }
+
+        .site-link:hover {
+            transform: translateY(-2px);
+            border-width: 2px;
+        }
+
+        .brother {
+            min-height: 1343px;
+        }
+
+        .brother-copy {
+            top: 158px;
+            left: 11.8%;
+            width: min(576px, 45%);
+        }
+
+        .brother-phone {
+            top: 315px;
+            left: 20.83%;
+            width: 402px;
+            height: 874px;
+            object-fit: contain;
+        }
+
+        .brother-detail {
+            top: -49px;
+            right: 15.9%;
+            width: 372px;
+            height: 1547px;
+            object-fit: cover;
+        }
+
+        .contact {
+            min-height: 810px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .contact-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 38px;
+        }
+
+        .contact h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 750;
+        }
+
+        .contact a {
+            font-size: 20px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        @media (max-width: 900px) {
+            .intro {
+                min-height: 620px;
+                padding: 270px 7% 70px;
+            }
+
+            .intro h1 {
+                font-size: clamp(42px, 8vw, 60px);
+            }
+
+            .about {
+                padding: 80px 7%;
+            }
+
+            .about-inner {
+                grid-template-columns: minmax(0, 1fr) minmax(220px, 32%);
+                gap: 36px;
+            }
+
+            .profile {
+                width: 100%;
+            }
+
+            .profile img {
+                height: auto;
+                aspect-ratio: 353 / 465;
+            }
+
+            .project-copy p {
+                font-size: 14px;
+            }
+
+            .monami-copy {
+                right: 5%;
+                width: 43%;
+            }
+
+            .monami-media-one {
+                left: 5%;
+                width: 42%;
+            }
+
+            .monami-media-two {
+                right: 5%;
+                width: 42%;
+            }
+
+            .brother-detail {
+                right: 7%;
+                width: 32%;
+            }
+
+            .brother-phone {
+                left: 18%;
+                width: 36%;
+                height: auto;
+            }
+
+            .brother-copy {
+                left: 8%;
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .intro {
+                min-height: 520px;
+                padding: 230px 24px 60px;
+            }
+
+            .intro h1 {
+                font-size: 44px;
+            }
+
+            .intro p {
+                font-size: 16px;
+            }
+
+            .about {
+                min-height: auto;
+                padding: 70px 24px 90px;
+            }
+
+            .about-inner {
+                display: flex;
+                flex-direction: column-reverse;
+                align-items: stretch;
+                gap: 42px;
+            }
+
+            .profile {
+                width: min(100%, 353px);
+                margin: 0 auto;
+            }
+
+            .about-highlights {
+                gap: 18px;
+            }
+
+            .about-highlights h3 {
+                font-size: 15px;
+            }
+
+            .about-highlights p,
+            .improve {
+                font-size: 12px;
+            }
+
+            .about-description {
+                margin-top: 28px;
+                font-size: 13px;
+            }
+
+            .project {
+                min-height: auto;
+                padding: 60px 24px 70px;
+                display: flex;
+                flex-direction: column;
+                gap: 22px;
+            }
+
+            .project-copy,
+            .monami-copy,
+            .brother-copy {
+                position: relative;
+                inset: auto;
+                width: 100%;
+                order: 0;
+            }
+
+            .project-copy h2 {
+                font-size: 19px;
+            }
+
+            .project-copy p {
+                font-size: 14px;
+            }
+
+            .site-link {
+                min-height: 46px;
+                margin-top: 14px;
+            }
+
+            .project-media,
+            .monami-media-one,
+            .monami-media-two,
+            .brother-phone,
+            .brother-detail {
+                position: relative;
+                inset: auto;
+                width: 100%;
+                height: auto;
+                object-fit: contain;
+            }
+
+            .monami-media-one {
+                order: 1;
+            }
+
+            .monami-media-two {
+                order: 2;
+            }
+
+            .brother-phone {
+                order: 1;
+                max-width: 360px;
+                margin: 12px auto 0;
+            }
+
+            .brother-detail {
+                order: 2;
+                max-width: 372px;
+                margin: 0 auto;
+            }
+
+            .contact {
+                min-height: 360px;
+                padding: 60px 24px;
+            }
+
+            .contact-inner {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .contact h2 {
+                font-size: 21px;
+            }
+
+            .contact a {
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Hello Github!</h1>
+    <main>
+        <section class="section intro" aria-labelledby="intro-title">
+            <div>
+                <h1 id="intro-title">포트폴리오</h1>
+                <p>사용자의 입장에서 고민하는 이우진입니다.</p>
+            </div>
+        </section>
 
-    <p><a href="BK/login.html">버거킹 로그인 UI</a></p>
-    <p><a href="BK/password-1.html">버거킹 비밀번호 재설정 화면-1</a></p>
-    <p><a href="BK/password-2.html">버거킹 비밀번호 재설정 화면-2</a></p>
-    <p><a href="instagram/login.html">인스타그램 로그인 UI</a></p>
-    <p><a href="monami/index.html">모나미 리뉴얼 포트폴리오</a></p>
-    <p><a href="Brother_Dwitgogi/index.html">뒷고기 브라더 브랜드 상세 페이지</a></p>
+        <section class="section about" aria-label="프로필">
+            <div class="about-inner">
+                <div class="about-copy">
+                    <div class="about-highlights">
+                        <div>
+                            <h3>장점 · 끝까지 완성하는 책임감</h3>
+                            <p>맡은 작업을 포기하지 않고 마무리하려는 태도</p>
+                        </div>
+                        <div>
+                            <h3>보완할 점 · 작업 시간 관리</h3>
+                            <p>완성도를 높이려다 결과물을 만드는 데 시간이 오래 걸리는 편</p>
+                        </div>
+                    </div>
+
+                    <p class="improve">개선 방향&nbsp; | &nbsp;작업 시작 전 우선순위와 마감 시간을 정하고, 필수 수정과 추가 개선을 구분해 효율적으로 완성하는 연습을 하고 있습니다.</p>
+
+                    <div class="certificate">
+                        <h3>보유 자격증</h3>
+                        <p>GTQ 그래픽기술자격 2급&nbsp; · &nbsp;ITQ&nbsp; · &nbsp;사진기능사</p>
+                    </div>
+
+                    <p class="about-description">
+                        웹 콘텐츠 실무 양성 과정에서 웹 기획, UI/UX 디자인, HTML·CSS·JavaScript 퍼블리싱을 배우고 있습니다.<br>
+                        기존 사이트를 분석하고 사용자의 정보 탐색과 이동 과정에서 불편한 점을 찾아 화면과 기능을 개선하는 작업을 해왔습니다.<br>
+                        맡은 작업은 끝까지 완성하려 노력하며, 더 나은 결과를 위해 여러 번 확인하고 수정하는 편입니다.
+                    </p>
+                </div>
+
+                <div class="profile">
+                    <img src="img/img%201.png" alt="이우진 프로필 사진">
+                    <div class="profile-info">
+                        <div>
+                            <h3>경민IT고등학교</h3>
+                            <p>디지털 미디어 학과</p>
+                        </div>
+                        <div>
+                            <h3>연락처</h3>
+                            <p>leewj0770@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section project monami" aria-labelledby="monami-title">
+            <img class="project-media monami-media-one" src="img/img%202.png" alt="모나미 리뉴얼 사이트의 제품 소개 화면">
+            <img class="project-media monami-media-two" src="img/img%203.png" alt="모나미 리뉴얼 사이트의 뉴스 및 문의 화면">
+
+            <div class="project-copy monami-copy">
+                <h2 id="monami-title">모나미 리메이크 화면</h2>
+                <p>사용자가 원하는 정보를 빠르게 찾을 수 있도록 콘텐츠 구조와 탐색 흐름을 개선했습니다.</p>
+                <a class="site-link" href="https://leewj0770-collab.github.io/class/monami/index.html" target="_blank" rel="noopener noreferrer">사이트 바로가기 <span aria-hidden="true">&nbsp;↗</span></a>
+            </div>
+        </section>
+
+        <section class="section project brother" aria-labelledby="brother-title">
+            <div class="project-copy brother-copy">
+                <h2 id="brother-title">브라더 뒷고기 리메이크 화면</h2>
+                <p>제품의 특징이 한눈에 전달되도록 이미지 중심으로 상세 페이지를 구성했습니다.</p>
+                <a class="site-link" href="https://leewj0770-collab.github.io/class/Brother_Dwitgogi/index.html" target="_blank" rel="noopener noreferrer">사이트 바로가기 <span aria-hidden="true">&nbsp;↗</span></a>
+            </div>
+
+            <img class="project-media brother-phone" src="img/img%204.png" alt="브라더 뒷고기 모바일 사이트 첫 화면">
+            <img class="project-media brother-detail" src="img/img%205.png" alt="브라더 뒷고기 상세 페이지의 상품 소개 화면">
+        </section>
+
+        <section class="section contact" aria-label="연락처">
+            <div class="contact-inner">
+                <h2>연락처</h2>
+                <a href="mailto:leewj0770@gmail.com">leewj0770@gmail.com</a>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
