@@ -3,155 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#171717">
-    <title>뒷고기 브라더 | 브랜드 상세 페이지</title>
+    <title>뒷고기 브라더</title>
     <style>
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            color: #171717;
-            background: #f4f2ee;
-            font-family: Pretendard, "Noto Sans KR", Arial, sans-serif;
         }
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 17px 5.5%;
-            color: #fff;
-            background: rgba(20, 20, 20, .96);
-            backdrop-filter: blur(12px);
-        }
-        .brand {
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: -.04em;
-        }
-        .topbar a {
-            color: inherit;
-            font-size: 12px;
-            text-decoration: none;
-            opacity: .8;
-        }
-        .intro {
-            padding: 76px 24px 56px;
-            text-align: center;
-        }
-        .eyebrow {
-            margin: 0 0 14px;
-            color: #9a4328;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: .18em;
-        }
-        h1 {
-            margin: 0;
-            font-size: clamp(34px, 6vw, 66px);
-            font-weight: 900;
-            letter-spacing: -.075em;
-        }
-        .intro p:last-child {
-            margin: 18px 0 0;
-            color: #77736e;
-            font-size: 14px;
-            line-height: 1.7;
-        }
-        .page-content {
-            width: min(100% - 32px, 1440px);
-            margin: 0 auto 80px;
-            overflow: hidden;
-            background: #fff;
-            box-shadow: 0 18px 60px rgba(30, 24, 18, .08);
-        }
-        .page-section { margin: 0; }
-        .page-section img {
+
+        img {
             display: block;
             width: 100%;
             height: auto;
         }
-        .page-section figcaption {
-            padding: 12px 20px;
-            color: #77736e;
-            background: #fff;
-            font-size: 11px;
-            letter-spacing: .08em;
-        }
-        footer {
-            padding: 28px 20px 40px;
-            color: #8c8882;
-            font-size: 11px;
-            text-align: center;
-        }
-        @media (max-width: 600px) {
-            .topbar { padding: 15px 18px; }
-            .intro { padding: 54px 18px 38px; }
-            .page-content { width: 100%; margin-bottom: 48px; }
-            .page-section figcaption { padding: 10px 14px; }
-        }
     </style>
 </head>
 <body>
-    <header class="topbar">
-        <span class="brand">BROTHER DWITGOGI</span>
-        <a href="../index.html">전체 프로젝트 목록으로 돌아가기 ↗</a>
-    </header>
-
-    <main>
-        <section class="intro" aria-labelledby="page-title">
-            <p class="eyebrow">BRAND DETAIL PAGE</p>
-            <h1 id="page-title">뒷고기 브라더</h1>
-            <p>브랜드와 제품의 이야기를 이미지 순서에 따라 살펴보세요.</p>
-        </section>
-
-        <div class="page-content">
-            <figure class="page-section">
-                <img src="01_Hero.png" alt="뒷고기 브라더 상세 페이지 메인 히어로 영역" fetchpriority="high">
-                <figcaption>01 / HERO</figcaption>
-            </figure>
-            <figure class="page-section">
-                <img src="02_QuickOverview.png" alt="브랜드와 제품의 핵심 정보를 소개하는 영역" loading="lazy">
-                <figcaption>02 / QUICK OVERVIEW</figcaption>
-            </figure>
-            <figure class="page-section">
-                <img src="03_ProductComposition.png" alt="제품 구성과 특징을 소개하는 영역" loading="lazy">
-                <figcaption>03 / PRODUCT COMPOSITION</figcaption>
-            </figure>
-            <figure class="page-section">
-                <img src="04_Packaging.png" alt="제품 포장 디자인을 소개하는 영역" loading="lazy">
-                <figcaption>04 / PACKAGING</figcaption>
-            </figure>
-            <figure class="page-section">
-                <img src="05_MeatCuts.png" alt="고기 부위와 구성을 안내하는 영역" loading="lazy">
-                <figcaption>05 / MEAT CUTS</figcaption>
-            </figure>
-            <figure class="page-section">
-                <img src="06_ProductInformation.png" alt="제품 상세 정보를 안내하는 영역" loading="lazy">
-                <figcaption>06 / PRODUCT INFORMATION</figcaption>
-            </figure>
-            <figure class="page-section">
-                <img src="07_GrillingScene.png" alt="고기를 굽는 장면을 보여주는 영역" loading="lazy">
-                <figcaption>07 / GRILLING SCENE</figcaption>
-            </figure>
-            <figure class="page-section">
-                <img src="08_CookingGuide.png" alt="제품 조리 방법을 안내하는 영역" loading="lazy">
-                <figcaption>08 / COOKING GUIDE</figcaption>
-            </figure>
-            <figure class="page-section">
-                <img src="09_StorageGuide.png" alt="제품 보관 방법을 안내하는 영역" loading="lazy">
-                <figcaption>09 / STORAGE GUIDE</figcaption>
-            </figure>
-            <figure class="page-section">
-                <img src="10_OrderAndShipping.png" alt="주문 및 배송 정보를 안내하는 영역" loading="lazy">
-                <figcaption>10 / ORDER &amp; SHIPPING</figcaption>
-            </figure>
-        </div>
-    </main>
-
-    <footer>© BROTHER DWITGOGI · BRAND DETAIL PAGE</footer>
+    <img src="01_Hero.png" alt="">
+    <img src="02_QuickOverview.png" alt="">
+    <img src="03_ProductComposition.png" alt="">
+    <img src="04_Packaging.png" alt="">
+    <img src="05_MeatCuts.png" alt="">
+    <img src="06_ProductInformation.png" alt="">
+    <img src="07_GrillingScene.png" alt="">
+    <img src="08_CookingGuide.png" alt="">
+    <img src="09_StorageGuide.png" alt="">
+    <img src="10_OrderAndShipping.png" alt="">
 </body>
 </html>
