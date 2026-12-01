@@ -449,3 +449,21 @@ body {
     object-fit: cover;
     border-radius: 0 !important;
 }
+
+
+/* HERO 전체 섹션을 뷰포트 기준으로 확장 */
+.hero-sec {
+    position: relative;
+    left: 50%;
+    width: 100vw;
+    max-width: none;
+    margin-left: -50vw;
+    overflow: visible;
+}
+
+.hero-sec .hero-visual {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    overflow: hidden;
+}
