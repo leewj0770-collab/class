@@ -429,18 +429,28 @@ body {
 }
 
 
-/* HERO 배너: 화면 가로 전체를 빈틈없이 채우고 이미지 모서리는 각지게 유지 */
+/* HERO는 main의 전체 너비를 그대로 사용합니다.
+   뷰포트 기준 강제 이동(left:50%, -50vw)은 전체 너비 레이아웃에서
+   오히려 섹션을 왼쪽으로 밀어 오른쪽에 빈 공간을 만들 수 있어 제거합니다. */
 .hero-sec {
+    position: static;
+    left: auto;
     width: 100%;
+    max-width: none;
+    margin: 0;
     overflow: hidden;
 }
+
 .hero-sec .hero-visual {
-    width: 100vw;
+    position: relative;
+    width: 100%;
     max-width: none;
-    margin-left: calc(50% - 50vw);
+    margin: 0;
+    aspect-ratio: 12 / 5;
     overflow: hidden;
     border-radius: 0 !important;
 }
+
 .hero-sec .hero-visual img {
     display: block;
     width: 100%;
@@ -450,20 +460,18 @@ body {
     border-radius: 0 !important;
 }
 
+@media (max-width: 1024px) {
+    .hero-sec .hero-visual {
+        aspect-ratio: auto;
+        height: calc(100dvh - 60px);
+        min-height: 480px;
+    }
 
-/* HERO 전체 섹션을 뷰포트 기준으로 확장 */
-.hero-sec {
-    position: relative;
-    left: 50%;
-    width: 100vw;
-    max-width: none;
-    margin-left: -50vw;
-    overflow: visible;
-}
+    .hero-sec .hero-visual img.pc {
+        display: none;
+    }
 
-.hero-sec .hero-visual {
-    width: 100%;
-    max-width: none;
-    margin-left: 0;
-    overflow: hidden;
+    .hero-sec .hero-visual img.mo {
+        display: block;
+    }
 }
