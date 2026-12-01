@@ -6,29 +6,32 @@
     <title>모나미 리뉴얼 포트폴리오</title>
     <link rel="stylesheet" href="../CSS/default.css">
     <link rel="stylesheet" href="../font/CSS/pretendardvariable.css">
-    <link rel="stylesheet" href="css/main.css?v=hero-fullbleed-fix-20261201-2">
+    <link rel="stylesheet" href="css/main.css?v=hero-fullbleed-fix-20261201-3">
     <link rel="stylesheet" href="css/story.css">
     <link rel="stylesheet" href="css/product.css">
     <link rel="stylesheet" href="css/news.css?v=news-button-style-1">
     <link rel="stylesheet" href="css/inquiry.css?v=cta-close-x-css-20261127">
     <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="css/rounded-ui.css?v=hero-square-corners-20261201-2">
+    <link rel="stylesheet" href="css/rounded-ui.css?v=hero-square-corners-20261201-3">
     <style id="hero-layout-emergency-fix">
-        /* 메인 HERO 전용: 다른 공통 레이아웃/이미지 스타일보다 우선 적용 */
+        /* 메인 HERO: 부모 컨테이너의 좌우 여백과 관계없이 뷰포트 양끝에 맞춤 */
         #wrap > main > .hero-sec {
             position: relative !important;
             left: auto !important;
             right: auto !important;
             transform: none !important;
+            box-sizing: border-box !important;
             width: 100vw !important;
             max-width: none !important;
             margin-left: calc(50% - 50vw) !important;
-            margin-right: 0 !important;
+            margin-right: calc(50% - 50vw) !important;
             padding: 0 !important;
             border-radius: 0 !important;
             overflow: hidden !important;
         }
         #wrap > main > .hero-sec > .hero-visual {
+            position: relative !important;
+            box-sizing: border-box !important;
             width: 100% !important;
             max-width: none !important;
             margin: 0 !important;
@@ -38,11 +41,14 @@
         }
         #wrap > main > .hero-sec > .hero-visual > img {
             display: block !important;
+            box-sizing: border-box !important;
             width: 100% !important;
             max-width: none !important;
             height: 100% !important;
+            margin: 0 !important;
             border-radius: 0 !important;
             object-fit: cover !important;
+            object-position: center center !important;
         }
         @media (min-width: 1025px) {
             #wrap > main > .hero-sec > .hero-visual {
