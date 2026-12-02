@@ -1243,3 +1243,20 @@
     background: #111111 !important;
     color: #FFFFFF !important;
 }
+
+
+/* 메인 하단 '모나미와 함께하세요' 문의하기 버튼 hover 복구 */
+#inquiry-section a.inquiry-more {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+#inquiry-section a.inquiry-more:hover,
+#inquiry-section a.inquiry-more:focus-visible {
+    border-color: #FF6A00 !important;
+    background-color: #FF6A00 !important;
+    color: #FFFFFF !important;
+}
+#inquiry-section a.inquiry-more:hover .story-more-icon,
+#inquiry-section a.inquiry-more:focus-visible .story-more-icon {
+    background-color: #FFFFFF !important;
+    color: #FF6A00 !important;
+}
