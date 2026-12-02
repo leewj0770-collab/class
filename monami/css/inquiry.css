@@ -1260,3 +1260,17 @@
     background-color: #FFFFFF !important;
     color: #FF6A00 !important;
 }
+
+
+/* 하단 문의하기 버튼 hover: 흰색에서 검정색으로 전환 */
+#inquiry-section a.inquiry-more:hover,
+#inquiry-section a.inquiry-more:focus-visible {
+    border-color: #111111 !important;
+    background-color: #111111 !important;
+    color: #FFFFFF !important;
+}
+#inquiry-section a.inquiry-more:hover .story-more-icon,
+#inquiry-section a.inquiry-more:focus-visible .story-more-icon {
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
+}
